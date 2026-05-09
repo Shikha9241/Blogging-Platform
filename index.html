@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inkwell — Share Your Ideas With The World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">✦ Inkwell</div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Reading Progress Bar -->
+  <div id="reading-progress"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Scroll to Top -->
+  <button id="scroll-top" aria-label="Scroll to top">↑</button>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#home">✦ Inkwell</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#blogs" class="nav-link">Blogs</a></li>
+        <li><a href="#categories" class="nav-link">Categories</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="dark-toggle" class="icon-btn" aria-label="Toggle dark mode">
+          <span id="dark-icon">🌙</span>
+        </button>
+        <button class="btn btn-primary" onclick="openCreateModal()">+ Write</button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">✦ Welcome to Inkwell</div>
+      <h1 class="hero-title">
+        Share Your <span class="hero-highlight" id="typed-text"></span><span class="cursor">|</span>
+        <br/>With The World
+      </h1>
+      <p class="hero-subtitle">A space for thinkers, creators, and storytellers. Write. Publish. Inspire. Connect with thousands of readers who are hungry for your perspective.</p>
+      <div class="hero-actions">
+        <a href="#blogs" class="btn btn-primary btn-lg">Start Reading →</a>
+        <button class="btn btn-outline btn-lg" onclick="openCreateModal()">✦ Create Blog</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" data-target="0" id="stat-blogs">0</span><span class="stat-label">Stories</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">12K+</span><span class="stat-label">Readers</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Topics</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-float card-1">
+        <div class="float-dot"></div>
+        <p>"Writing is thinking on paper."</p>
+        <span>— William Zinsser</span>
+      </div>
+      <div class="hero-card-float card-2">
+        <div class="float-icon">📝</div>
+        <p>New story published!</p>
+      </div>
+      <div class="hero-illustration">
+        <svg viewBox="0 0 400 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="200" cy="340" rx="150" ry="20" fill="rgba(38,101,140,0.08)"/>
+          <!-- Desk -->
+          <rect x="60" y="250" width="280" height="14" rx="7" fill="#1E3A5F" opacity="0.15"/>
+          <!-- Monitor -->
+          <rect x="120" y="110" width="160" height="120" rx="12" fill="#1E3A5F" opacity="0.9"/>
+          <rect x="128" y="118" width="144" height="104" rx="8" fill="#26658C" opacity="0.5"/>
+          <!-- Screen content lines -->
+          <rect x="138" y="130" width="80" height="6" rx="3" fill="white" opacity="0.7"/>
+          <rect x="138" y="143" width="110" height="4" rx="2" fill="white" opacity="0.4"/>
+          <rect x="138" y="153" width="95" height="4" rx="2" fill="white" opacity="0.4"/>
+          <rect x="138" y="163" width="105" height="4" rx="2" fill="white" opacity="0.3"/>
+          <rect x="138" y="175" width="60" height="16" rx="8" fill="#4DA8DA" opacity="0.8"/>
+          <rect x="138" y="175" width="60" height="16" rx="8" fill="white" opacity="0.2"/>
+          <!-- Monitor stand -->
+          <rect x="190" y="230" width="20" height="20" rx="2" fill="#1E3A5F" opacity="0.2"/>
+          <rect x="170" y="248" width="60" height="6" rx="3" fill="#1E3A5F" opacity="0.15"/>
+          <!-- Keyboard -->
+          <rect x="145" y="268" width="110" height="28" rx="6" fill="#1E3A5F" opacity="0.12"/>
+          <rect x="152" y="274" width="12" height="8" rx="2" fill="#26658C" opacity="0.3"/>
+          <rect x="168" y="274" width="12" height="8" rx="2" fill="#26658C" opacity="0.3"/>
+          <rect x="184" y="274" width="12" height="8" rx="2" fill="#26658C" opacity="0.3"/>
+          <rect x="200" y="274" width="12" height="8" rx="2" fill="#26658C" opacity="0.3"/>
+          <rect x="216" y="274" width="12" height="8" rx="2" fill="#26658C" opacity="0.3"/>
+          <rect x="232" y="274" width="8" height="8" rx="2" fill="#26658C" opacity="0.3"/>
+          <rect x="163" y="286" width="74" height="5" rx="2" fill="#26658C" opacity="0.2"/>
+          <!-- Coffee mug -->
+          <rect x="78" y="228" width="32" height="28" rx="6" fill="#4DA8DA" opacity="0.6"/>
+          <path d="M110 238 Q122 238 122 248 Q122 258 110 258" stroke="#4DA8DA" stroke-width="4" fill="none" opacity="0.5"/>
+          <rect x="82" y="232" width="24" height="20" rx="4" fill="white" opacity="0.15"/>
+          <!-- Steam -->
+          <path d="M88 224 Q91 218 88 212" stroke="#26658C" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.4"/>
+          <path d="M98 222 Q101 216 98 210" stroke="#26658C" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.4"/>
+          <!-- Decorative elements -->
+          <circle cx="320" cy="140" r="30" fill="#4DA8DA" opacity="0.15"/>
+          <circle cx="320" cy="140" r="18" fill="#4DA8DA" opacity="0.2"/>
+          <text x="314" y="146" font-size="16" fill="#26658C" opacity="0.8">✦</text>
+          <circle cx="75" cy="150" r="22" fill="#26658C" opacity="0.1"/>
+          <circle cx="75" cy="150" r="12" fill="#26658C" opacity="0.15"/>
+          <text x="69" y="156" font-size="12" fill="#26658C">📚</text>
+          <!-- Floating elements -->
+          <circle cx="340" cy="200" r="8" fill="#4DA8DA" opacity="0.3"/>
+          <circle cx="55" cy="200" r="6" fill="#26658C" opacity="0.2"/>
+          <circle cx="360" cy="130" r="4" fill="#1E3A5F" opacity="0.2"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH & FILTER -->
+  <section id="blogs" class="blogs-section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag">✦ Explore</div>
+        <h2 class="section-title">Latest <span>Stories</span></h2>
+        <p class="section-sub">Curated thoughts from curious minds.</p>
+      </div>
+      <div class="search-filter fade-in">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" placeholder="Search stories, authors, topics..." />
+          <button class="search-clear" id="search-clear" onclick="clearSearch()">✕</button>
+        </div>
+        <div class="filter-tabs" id="filter-tabs">
+          <button class="filter-tab active" data-cat="All">All</button>
+          <button class="filter-tab" data-cat="Technology">Technology</button>
+          <button class="filter-tab" data-cat="Lifestyle">Lifestyle</button>
+          <button class="filter-tab" data-cat="Travel">Travel</button>
+          <button class="filter-tab" data-cat="Health">Health</button>
+          <button class="filter-tab" data-cat="Business">Business</button>
+          <button class="filter-tab" data-cat="Science">Science</button>
+          <button class="filter-tab" data-cat="Arts">Arts</button>
+          <button class="filter-tab" data-cat="Other">Other</button>
+        </div>
+      </div>
+
+      <!-- Blog Grid -->
+      <div class="blog-grid" id="blog-grid"></div>
+      <div class="empty-state" id="empty-state" style="display:none;">
+        <div class="empty-icon">📭</div>
+        <h3>No stories found</h3>
+        <p>Try a different search or category, or be the first to write about it!</p>
+        <button class="btn btn-primary" onclick="openCreateModal()">Write a Story</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES SECTION -->
+  <section id="categories" class="categories-section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag">✦ Browse</div>
+        <h2 class="section-title">Explore by <span>Category</span></h2>
+        <p class="section-sub">Find stories that match your curiosity.</p>
+      </div>
+      <div class="cat-grid fade-in" id="cat-grid">
+        <div class="cat-card" data-cat="Technology" onclick="filterByCategory('Technology')">
+          <div class="cat-icon">💻</div>
+          <h3>Technology</h3>
+          <p>AI, coding, gadgets & the future</p>
+          <span class="cat-count" id="cnt-Technology">0 stories</span>
+        </div>
+        <div class="cat-card" data-cat="Lifestyle" onclick="filterByCategory('Lifestyle')">
+          <div class="cat-icon">🌿</div>
+          <h3>Lifestyle</h3>
+          <p>Habits, wellness & mindful living</p>
+          <span class="cat-count" id="cnt-Lifestyle">0 stories</span>
+        </div>
+        <div class="cat-card" data-cat="Travel" onclick="filterByCategory('Travel')">
+          <div class="cat-icon">✈️</div>
+          <h3>Travel</h3>
+          <p>Adventures, guides & hidden gems</p>
+          <span class="cat-count" id="cnt-Travel">0 stories</span>
+        </div>
+        <div class="cat-card" data-cat="Health" onclick="filterByCategory('Health')">
+          <div class="cat-icon">🏃</div>
+          <h3>Health</h3>
+          <p>Fitness, nutrition & mental health</p>
+          <span class="cat-count" id="cnt-Health">0 stories</span>
+        </div>
+        <div class="cat-card" data-cat="Business" onclick="filterByCategory('Business')">
+          <div class="cat-icon">💼</div>
+          <h3>Business</h3>
+          <p>Startups, finance & leadership</p>
+          <span class="cat-count" id="cnt-Business">0 stories</span>
+        </div>
+        <div class="cat-card" data-cat="Science" onclick="filterByCategory('Science')">
+          <div class="cat-icon">🔬</div>
+          <h3>Science</h3>
+          <p>Research, discoveries & nature</p>
+          <span class="cat-count" id="cnt-Science">0 stories</span>
+        </div>
+        <div class="cat-card" data-cat="Arts" onclick="filterByCategory('Arts')">
+          <div class="cat-icon">🎨</div>
+          <h3>Arts</h3>
+          <p>Design, music, film & creativity</p>
+          <span class="cat-count" id="cnt-Arts">0 stories</span>
+        </div>
+        <div class="cat-card" data-cat="Other" onclick="filterByCategory('Other')">
+          <div class="cat-icon">✨</div>
+          <h3>Other</h3>
+          <p>Opinions, essays & miscellany</p>
+          <span class="cat-count" id="cnt-Other">0 stories</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <div class="about-inner fade-in">
+        <div class="about-text">
+          <div class="section-tag">✦ Our Story</div>
+          <h2 class="section-title">Built for <span>Writers</span>, by Writers</h2>
+          <p>Inkwell is a minimalist blogging platform that gets out of your way. No algorithms pushing sensationalism, no ads cluttering your thoughts. Just clean, honest writing — shared with the people who care about it.</p>
+          <p>We believe every person has a story worth telling. Whether you're an expert sharing deep knowledge or a curious soul sharing your journey — this is your canvas.</p>
+          <div class="about-features">
+            <div class="ab-feat"><span>✦</span> Free forever, no paywalls</div>
+            <div class="ab-feat"><span>✦</span> Clean, distraction-free editor</div>
+            <div class="ab-feat"><span>✦</span> Your data, stored locally</div>
+            <div class="ab-feat"><span>✦</span> No account required</div>
+          </div>
+        </div>
+        <div class="about-visual">
+          <div class="about-card">
+            <div class="about-card-header">
+              <div class="about-avatar">IW</div>
+              <div>
+                <strong>Inkwell Team</strong>
+                <span>Platform creators</span>
+              </div>
+            </div>
+            <p>"Great writing changes minds. We built the space for it."</p>
+            <div class="about-stats-row">
+              <div class="ab-stat"><strong>2024</strong><span>Founded</span></div>
+              <div class="ab-stat"><strong>12K+</strong><span>Readers</span></div>
+              <div class="ab-stat"><strong>∞</strong><span>Stories</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag">✦ Get In Touch</div>
+        <h2 class="section-title">We'd Love to <span>Hear From You</span></h2>
+        <p class="section-sub">Questions, feedback, or just want to say hello?</p>
+      </div>
+      <div class="contact-grid fade-in">
+        <div class="contact-info">
+          <div class="contact-item"><span class="ci-icon">📧</span><div><strong>Email</strong><p>hello@inkwell.io</p></div></div>
+          <div class="contact-item"><span class="ci-icon">🐦</span><div><strong>Twitter</strong><p>@inkwellblog</p></div></div>
+          <div class="contact-item"><span class="ci-icon">💬</span><div><strong>Discord</strong><p>discord.gg/inkwell</p></div></div>
+          <div class="contact-item"><span class="ci-icon">📍</span><div><strong>Location</strong><p>Remote — worldwide</p></div></div>
+        </div>
+        <form class="contact-form" onsubmit="submitContact(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Name</label>
+              <input type="text" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="your@email.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" placeholder="What's on your mind?" required />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Tell us more..." rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Send Message ✦</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">✦ Inkwell</div>
+          <p>A platform for stories that matter. Write freely, read deeply.</p>
+          <div class="social-links">
+            <a href="#" class="social-btn" aria-label="Twitter">𝕏</a>
+            <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+            <a href="#" class="social-btn" aria-label="GitHub">⌥</a>
+            <a href="#" class="social-btn" aria-label="RSS">◎</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#blogs">Blogs</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Write</h4>
+          <ul>
+            <li><a href="#" onclick="openCreateModal()">New Story</a></li>
+            <li><a href="#blogs">Browse All</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-newsletter">
+          <h4>Newsletter</h4>
+          <p>Get the best stories in your inbox weekly.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Enter your email" />
+            <button class="btn btn-primary" onclick="subscribeNewsletter()">→</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Inkwell. Made with ♥ for writers everywhere.</p>
+        <p>All blog data stored locally in your browser.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== MODALS ===== -->
+
+  <!-- Create / Edit Blog Modal -->
+  <div class="modal-overlay" id="create-modal" onclick="closeModalOutside(event, 'create-modal')">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">✦ New Story</h2>
+        <button class="modal-close" onclick="closeModal('create-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="blog-form" onsubmit="saveBlog(event)">
+          <input type="hidden" id="blog-id" />
+          <div class="form-row">
+            <div class="form-group">
+              <label>Blog Title *</label>
+              <input type="text" id="blog-title" placeholder="An unforgettable headline..." required />
+            </div>
+            <div class="form-group">
+              <label>Author Name *</label>
+              <input type="text" id="blog-author" placeholder="Your name" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Category *</label>
+              <select id="blog-category" required>
+                <option value="">Select category</option>
+                <option>Technology</option>
+                <option>Lifestyle</option>
+                <option>Travel</option>
+                <option>Health</option>
+                <option>Business</option>
+                <option>Science</option>
+                <option>Arts</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Cover Image URL</label>
+              <input type="url" id="blog-image" placeholder="https://images.unsplash.com/..." />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Content * <span class="char-counter" id="char-counter">0 characters</span></label>
+            <textarea id="blog-content" rows="10" placeholder="Share your story, your insights, your truth..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Tags (comma separated)</label>
+            <input type="text" id="blog-tags" placeholder="writing, productivity, ideas" />
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-outline" onclick="closeModal('create-modal')">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="submit-btn">Publish Story ✦</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blog Read Modal -->
+  <div class="modal-overlay" id="read-modal" onclick="closeModalOutside(event, 'read-modal')">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div></div>
+        <button class="modal-close" onclick="closeModal('read-modal')">✕</button>
+      </div>
+      <div class="modal-body" id="read-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div class="modal-overlay" id="delete-modal" onclick="closeModalOutside(event, 'delete-modal')">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2>Delete Story?</h2>
+        <button class="modal-close" onclick="closeModal('delete-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>This action cannot be undone. Your story will be permanently removed.</p>
+        <div class="modal-actions">
+          <button class="btn btn-outline" onclick="closeModal('delete-modal')">Cancel</button>
+          <button class="btn btn-danger" id="confirm-delete-btn">Delete Forever</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
